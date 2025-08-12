@@ -5,13 +5,17 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+
 export class UserService {
 
-  private urlApi ='https://dummyjson.com/users'
+  private API_URL: string ='https://dummyjson.com/users' 
+ 
 
-  constructor (private http: HttpClient){}
+  constructor (private httpClient: HttpClient){  }
   
-  public getData (): Observable<any>{
-    return this.http.get<any>(this.urlApi);
+  public getData (): Observable <any>{
+    return this.httpClient.get(this.API_URL);
   }
 }
+
+

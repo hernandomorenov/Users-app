@@ -1,13 +1,15 @@
+import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-user-list-component',
-  imports: [],
+  standalone: true,
+  imports: [NgFor],
   templateUrl: './user-list-component.html',
   styleUrl: './user-list-component.css'
 })
 export class UserListComponent {
   @Input()
-  data: any = []
-
+  data: any=[] 
+ 
 }
