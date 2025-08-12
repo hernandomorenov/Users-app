@@ -2,10 +2,11 @@ import { UserListComponent } from './user-list-component/user-list-component';
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { UserService } from './service/user-service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HttpClient],
+  imports: [RouterOutlet, UserListComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -17,7 +18,7 @@ export class App implements OnInit{
     this.Datos();
   } 
 
-  data: any[] =[];
+  data: any[] = [];
 
   Datos(){
     this.userService.getData().subscribe(data => {
@@ -25,5 +26,6 @@ export class App implements OnInit{
       console.log(this.data)
     });
   }
+  
  
   }

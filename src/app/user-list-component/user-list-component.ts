@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-user-list-component',
@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './user-list-component.css'
 })
 export class UserListComponent {
-
-  data: any ={}
+  @Input()
+  data: any = []
 
 }
